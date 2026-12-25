@@ -1,73 +1,52 @@
-A lightweight Linux inspection toolkit built with python.
+# PortPeek
 
-Portpeek provides a collection of terminal-based tools for inspecting network connections, USB devices, system info and storage devices.
+A lightweight Linux system inspection toolkit written in Python.
 
-Features
-Network inspector
--Displays the local hostname and IP address.
--Resolves target hostnames.
--Checks selected TCP ports.
--Identifies common network services.
-USB inspector
--Lists connected USB devices.
--Displays bus and device numbers.
--Shows vendor and product IDs.
--Includes USB hotplug monitoring to detect device connections and disconnections.
-System information
--Operating system and release.
--System architecture
--Hostname and Python version.
--CPU core count.
--Memory usage information
-Storage inspector
--Lists disks and partitions.
--Displays storage capacity and filesystem types.
--Shows mount points.
--Reports used and available filesystem space.
+PortPeek gives you a simple terminal menu for checking network info, USB devices, system details, and storage.
 
-Requirements
--Linux
--Python3
--lsusb from usbutils
--lsblk and df system utilites
+## Features
 
-Installing USB utilities
-Distro             Command
-Fedora             sudo dnf install usbutils
-Ubuntu/Debian      sudo apt install usbutils
-Arch Linux         sudo pacman -S usbutils
-openSUSE           sudo zypper install usbutils
-Alpine             sudo apk add usbutils
+- **Network Inspector** — Shows network info, lets you resolve hosts, and scans a fixed set of TCP ports.
+- **USB Inspector** — Lists connected USB devices and their details.
+- **USB Hotplug Monitor** — Catches when USB devices get plugged in or yanked out.
+- **System Information** — Shows your OS, hardware architecture, CPU, memory, and Python version.
+- **Storage Inspector** — Shows storage devices, filesytems, mount points, and disk usage.
 
-Installation
+## Requirements
+
+- Linux
+- Python 3
+- `lsusb` for USB inspection (`usbutils` package)
+- `lsblk` and `df` for storage inspection
+
+## Installation
+
 Clone the repo:
-git clone github.com/Iv4e12/portpeek
+
+git clone https://github.com/Iv4e12/portpeek.git
 cd portpeek
 
 Run PortPeek:
+
 python3 main.py
 
-Project structure
+## Download
 
-portpeek/
---main.py
---README.md
---docs/
-| index.html
-| style.css
-| script.js
-|
------portpeek/
-  |--__init__.py
-  |--network.py
-  |--usb.py
-  |--system.py
-  |--storage.py
+Pre-built Linux executables are on the [Releases](https://github.com/Iv4e12/portpeek/releases) page.
 
-Web Demo
-A limited browser demo is available through github pages at iv4e12.github.io/demoportpeek
-The demo has simulated system inforamtion, USB inspector and storage inspector modules.
-Network inspection requires the actual Python app.
+Download the ZIP archive, extract it, and run the binary from a terminal:
 
-Safety
-Only scan devices and hosts that you own or have explicit permission to test.
+./portpeek
+
+## Building
+
+You can package PortPeek into a standalone exectuable with PyInstaller:
+
+pip install pyinstaller
+pyinstaller --onefile main.py --name portpeek
+
+The executable ends up in `dist/`.
+
+## How It Was Made
+
+I wrote PortPeek in Python and relied on Linux system utilities to pull machine details. One of the trickier parts was figuring out how to call and read the required system commands relably.
